@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/pages.json';
+import { rewriteHtml } from '../lib/links.js';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function getStaticPaths() {
+  return Object.keys(data.pages).map((slug) => ({ params: { slug } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { slug } = Astro.params;
+const page = data.pages[slug];
+const slugs = new Set(Object.keys(data.pages));
+
+// Load the extracted content fragment and rewrite its links/images.
+const file = path.resolve('src/content/pages', `${slug}.html`);
+const rawHtml = fs.readFileSync(file, 'utf8');
+let html = rewriteHtml(rawHtml, { base, slugs });
+
+// Build an in-page "jump to" list from the named anchors (author ids etc.).
+const anchorRe = /<a[^>]*\sid="([^"]+)"[^>]*>(.*?)<\/a>/gi;
+const anchors = [];
+let m;
+while ((m = anchorRe.exec(rawHtml)) !== null) {
+  const id = m[1];
+  let label = m[2].replace(/<[^>]+>/g, '').trim();
+  if (!label) label = id;
+  if (id && !/^general$/i.test(id)) anchors.push({ id, label });
+}
+
+const cluster = data.clusters.find((c) => c.id === page.cluster);
+---
+<Base title={page.heading} description={`Place & space resources: ${page.heading}.`}>
+  <div class="container page-wrap">
+    <aside class="sidebar">
+      <nav aria-label="Sections of this site">
+        {data.clusters.map((c) => (
+          <>
+            <h2>{c.title}</h2>
+            <ul>
+              {c.pages.map((s) => (
+                <li>
+                  <a
+                    href={`${base}/${s}/`}
+                    aria-current={s === slug ? 'page' : undefined}
+                  >{data.pages[s].label}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="content">
+      <h1>{page.heading}</h1>
+      {page.updated && <p class="updated">Last updated on the original site: {page.updated}</p>}
+
+      {anchors.length > 3 && (
+        <nav class="jump-nav" aria-label="Jump to a writer or section on this page">
+          <details>
+            <summary><strong>Jump to&hellip;</strong> ({anchors.length} entries)</summary>
+            <ul>
+              {anchors.map((a) => <li><a href={`#${a.id}`}>{a.label}</a></li>)}
+            </ul>
+          </details>
+        </nav>
+      )}
+
+      <div set:html={html} />
+
+      <a class="back-link" href={`${base}/`}>&larr; Back to all sections</a>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .jump-nav { margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); }
+  .jump-nav summary { cursor: pointer; padding: .6rem .9rem; }
+  .jump-nav ul {
+    columns: 2; column-gap: 1.5rem; list-style: none; margin: 0; padding: .2rem .9rem .9rem;
+    font-size: .92rem;
+  }
+  @media (max-width: 40rem) { .jump-nav ul { columns: 1; } }
+  .jump-nav li { margin: .15rem 0; break-inside: avoid; }
+</style>

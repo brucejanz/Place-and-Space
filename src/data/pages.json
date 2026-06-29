@@ -1,0 +1,474 @@
+{
+  "clusters": [
+    {
+      "id": "disciplines",
+      "title": "By Discipline",
+      "blurb": "Place resources organised by their disciplinary home or origin.",
+      "pages": [
+        "anthro",
+        "appliedsciences",
+        "architecture",
+        "art",
+        "biology",
+        "cultstudies",
+        "education",
+        "gender",
+        "geography",
+        "history",
+        "literature",
+        "maps",
+        "philosophy",
+        "physics",
+        "planning",
+        "politics",
+        "psychology",
+        "religion",
+        "sociology",
+        "virtual"
+      ]
+    },
+    {
+      "id": "themes",
+      "title": "Related Terms & Themes",
+      "blurb": "Place as manifest through related concepts and the terms it contrasts with.",
+      "pages": [
+        "places",
+        "geniusloci",
+        "placesense",
+        "home",
+        "embodiment",
+        "landscape",
+        "gardens",
+        "travel",
+        "borders",
+        "chorography",
+        "wilderness",
+        "nonplaces",
+        "lossplace",
+        "constructed",
+        "utopias",
+        "anxieties",
+        "space",
+        "globalization"
+      ]
+    },
+    {
+      "id": "synoptic",
+      "title": "All… (Collected Resources)",
+      "blurb": "Synoptic lists gathering one kind of resource from across the whole site.",
+      "pages": [
+        "conferences",
+        "journals",
+        "onlinedocsa-g",
+        "onlinedocsh-p",
+        "onlinedocsq-z",
+        "centres",
+        "bibliographies",
+        "courses",
+        "homepages",
+        "email"
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About This Project",
+      "blurb": "Orientation, purpose, contributors and reviews.",
+      "pages": [
+        "readfirst",
+        "websites",
+        "acknowledgements",
+        "professors",
+        "reviews",
+        "myresearch",
+        "annotations"
+      ]
+    }
+  ],
+  "pages": {
+    "anthro": {
+      "slug": "anthro",
+      "label": "Anthropology & Archaeology",
+      "heading": "Place and Space in Anthropology, Archaeology, Ethnography",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "appliedsciences": {
+      "slug": "appliedsciences",
+      "label": "Applied Sciences & Technology",
+      "heading": "Place and Space in the Applied Sciences & Technology",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "architecture": {
+      "slug": "architecture",
+      "label": "Architecture",
+      "heading": "Place and Space in Architecture & Monuments",
+      "updated": "Nov. 8 2006",
+      "cluster": "disciplines"
+    },
+    "art": {
+      "slug": "art",
+      "label": "Art, Art History & Design",
+      "heading": "Place and Space in Art, Art History, Design, Photography",
+      "updated": "April 25, 2006",
+      "cluster": "disciplines"
+    },
+    "biology": {
+      "slug": "biology",
+      "label": "Biology & Animal Science",
+      "heading": "Place and Space in Biology, Animal Science",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "cultstudies": {
+      "slug": "cultstudies",
+      "label": "Cultural Studies, Media, Race & Postcolonial",
+      "heading": "Place and Space in Cultural Studies, Disability Studies, Ethnic Studies, Media Studies, Postcolonial Studies, Race Studies, Sports Studies",
+      "updated": "Nov. 16 2005",
+      "cluster": "disciplines"
+    },
+    "education": {
+      "slug": "education",
+      "label": "Education",
+      "heading": "Place and Space in Education",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "gender": {
+      "slug": "gender",
+      "label": "Gender, Feminism & Queer Theory",
+      "heading": "Place and Space in Gender Studies, Feminism, Sexuality, and Queer Theory",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "geography": {
+      "slug": "geography",
+      "label": "Geography, Environment & Ecology",
+      "heading": "Place and Space in Geography, Environment, Environmental Ethics, Ecology",
+      "updated": "Aug. 2 2006",
+      "cluster": "disciplines"
+    },
+    "history": {
+      "slug": "history",
+      "label": "History & Folklore",
+      "heading": "Place and Space in History, Historical Preservation & Folklore",
+      "updated": "May 15, 2006",
+      "cluster": "disciplines"
+    },
+    "literature": {
+      "slug": "literature",
+      "label": "Literature & Linguistics",
+      "heading": "Place and Space in Literature, Narrative, Poetry, Linguistics and Film",
+      "updated": "May 13 2007",
+      "cluster": "disciplines"
+    },
+    "maps": {
+      "slug": "maps",
+      "label": "Maps & Cartography",
+      "heading": "Place and Space in Maps, Cartography, Geographic Information Systems",
+      "updated": "April 20 2006",
+      "cluster": "disciplines"
+    },
+    "philosophy": {
+      "slug": "philosophy",
+      "label": "Philosophy",
+      "heading": "Place and Space in Philosophy",
+      "updated": "Aug. 2, 2006",
+      "cluster": "disciplines"
+    },
+    "physics": {
+      "slug": "physics",
+      "label": "Physics",
+      "heading": "Place and Space in Physics",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "planning": {
+      "slug": "planning",
+      "label": "Planning, Development & Urban Theory",
+      "heading": "Place and Space in Planning & Development, Urban and Regional Theory; The City; Suburbia",
+      "updated": "Jan 3 2007",
+      "cluster": "disciplines"
+    },
+    "politics": {
+      "slug": "politics",
+      "label": "Political & Area Studies",
+      "heading": "Place and Space in Political Studies, Area Studies, Regionalism, Legal Studies",
+      "updated": "Sept. 19 2005",
+      "cluster": "disciplines"
+    },
+    "psychology": {
+      "slug": "psychology",
+      "label": "Psychology & Medicine",
+      "heading": "Place and Space in Psychology, Medicine and Healthcare",
+      "updated": "Aug. 15 2005",
+      "cluster": "disciplines"
+    },
+    "religion": {
+      "slug": "religion",
+      "label": "Religious Studies, Theology & Spirituality",
+      "heading": "Place and Space in Religious Studies, Theology, Spirituality",
+      "updated": "Jan. 25 2010",
+      "cluster": "disciplines"
+    },
+    "sociology": {
+      "slug": "sociology",
+      "label": "Sociology & Social Sciences",
+      "heading": "Place and Space in Sociology & Social Sciences",
+      "updated": "Sept. 19 2005",
+      "cluster": "disciplines"
+    },
+    "virtual": {
+      "slug": "virtual",
+      "label": "Virtual Places, Cyberspace & Presence",
+      "heading": "Virtual Spaces and Places; Cyberspace; Space and Place in Computing; Presence Research",
+      "updated": "Sept. 11 2006",
+      "cluster": "disciplines"
+    },
+    "places": {
+      "slug": "places",
+      "label": "Place & Specific Places",
+      "heading": "Place and Specific Places",
+      "updated": "Sept. 10 2006",
+      "cluster": "themes"
+    },
+    "geniusloci": {
+      "slug": "geniusloci",
+      "label": "Genius Loci, Spirit of Place",
+      "heading": "Genius Loci, Spirit of Place",
+      "updated": "Sept. 26, 2007",
+      "cluster": "themes"
+    },
+    "placesense": {
+      "slug": "placesense",
+      "label": "A Sense of Place & Related Terms",
+      "heading": "A Sense of Place",
+      "updated": "Sept. 19 2005",
+      "cluster": "themes"
+    },
+    "home": {
+      "slug": "home",
+      "label": "Home, House & Homelessness",
+      "heading": "Home & House Life; Homelessness",
+      "updated": "Sept. 9 2005",
+      "cluster": "themes"
+    },
+    "embodiment": {
+      "slug": "embodiment",
+      "label": "Embodiment",
+      "heading": "Embodiment",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "landscape": {
+      "slug": "landscape",
+      "label": "Landscape",
+      "heading": "Place and Space in Landscape",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "gardens": {
+      "slug": "gardens",
+      "label": "Gardens & Parks",
+      "heading": "Place and Space in Gardens and Parks",
+      "updated": "Jan. 16 2006",
+      "cluster": "themes"
+    },
+    "travel": {
+      "slug": "travel",
+      "label": "Movement, Travel, Tourism, Migration & Pilgrimage",
+      "heading": "Movement: Travel, Tourism, Migration, Deterritorialization, Nomadism, Pilgrimage, Diaspora, Speed, the Flâneur, Walking",
+      "updated": "Aug. 2 2006",
+      "cluster": "themes"
+    },
+    "borders": {
+      "slug": "borders",
+      "label": "Borders, Edges & Liminality",
+      "heading": "Borders, Edges, Liminality, Marginality",
+      "updated": "Aug. 2 2006",
+      "cluster": "themes"
+    },
+    "chorography": {
+      "slug": "chorography",
+      "label": "Chorography & Regions",
+      "heading": "Chorography, Chorology, Regions",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "wilderness": {
+      "slug": "wilderness",
+      "label": "Wilderness",
+      "heading": "Place and Space in Wilderness",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "nonplaces": {
+      "slug": "nonplaces",
+      "label": "Non-Places & Placelessness",
+      "heading": "Non-Places, Placelessness",
+      "updated": "March 8, 2007",
+      "cluster": "themes"
+    },
+    "lossplace": {
+      "slug": "lossplace",
+      "label": "Loss & Decay of Place",
+      "heading": "Loss, Decay, Ending of Place",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "constructed": {
+      "slug": "constructed",
+      "label": "Constructed, Simulated & Imaginary Places",
+      "heading": "Constructed/Simulated/Fake Places; Hidden Places; Ideal Places; Imaginary Places",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "utopias": {
+      "slug": "utopias",
+      "label": "Utopias & Dystopias",
+      "heading": "Utopias and Dystopias",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "anxieties": {
+      "slug": "anxieties",
+      "label": "Platial Anxieties",
+      "heading": "Platial & Spatial Anxieties & Manias",
+      "updated": "Aug. 18 2005",
+      "cluster": "themes"
+    },
+    "space": {
+      "slug": "space",
+      "label": "Space",
+      "heading": "General Resources on Space",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "globalization": {
+      "slug": "globalization",
+      "label": "Globalization & Glocalization",
+      "heading": "Globalization, Glocalization and Place/Space",
+      "updated": "Aug. 15 2005",
+      "cluster": "themes"
+    },
+    "conferences": {
+      "slug": "conferences",
+      "label": "Conferences & Calls for Papers",
+      "heading": "Conferences, Seminars, Events, and Publication Calls for Papers",
+      "updated": "Oct. 31 2007",
+      "cluster": "synoptic"
+    },
+    "journals": {
+      "slug": "journals",
+      "label": "Journals",
+      "heading": "All Journals and Magazines Listed in Research on Place and Space",
+      "updated": "July 24 2006",
+      "cluster": "synoptic"
+    },
+    "onlinedocsa-g": {
+      "slug": "onlinedocsa-g",
+      "label": "On-line Documents A–G",
+      "heading": "All On-line Documents in Research on Place and Space, A-G",
+      "updated": "Sept. 11 2006",
+      "cluster": "synoptic"
+    },
+    "onlinedocsh-p": {
+      "slug": "onlinedocsh-p",
+      "label": "On-line Documents H–P",
+      "heading": "All On-line Documents in Research on Place and Space, H-P",
+      "updated": "Aug. 2, 2006",
+      "cluster": "synoptic"
+    },
+    "onlinedocsq-z": {
+      "slug": "onlinedocsq-z",
+      "label": "On-line Documents Q–Z",
+      "heading": "All On-line Documents in Research on Place and Space, Q-Z",
+      "updated": "Sept. 19 2005",
+      "cluster": "synoptic"
+    },
+    "centres": {
+      "slug": "centres",
+      "label": "Centres & Societies",
+      "heading": "Societies, Centres, Organizations, Institutes, Research Projects",
+      "updated": "March 19 2006",
+      "cluster": "synoptic"
+    },
+    "bibliographies": {
+      "slug": "bibliographies",
+      "label": "Bibliographies & Search Engines",
+      "heading": "All Bibliographies, Search Engines and Google Searches in Research on Place and Space",
+      "updated": "Aug. 15 2005",
+      "cluster": "synoptic"
+    },
+    "courses": {
+      "slug": "courses",
+      "label": "Courses & Programs",
+      "heading": "All Courses, Working Groups and Programs Listed in Research on Place and Space",
+      "updated": "Feb. 2, 2006",
+      "cluster": "synoptic"
+    },
+    "homepages": {
+      "slug": "homepages",
+      "label": "Home Pages",
+      "heading": "All Home Pages of People in Place Research",
+      "updated": "June 15 2006",
+      "cluster": "synoptic"
+    },
+    "email": {
+      "slug": "email",
+      "label": "Email Lists",
+      "heading": "All Email Lists, Blogs, and Wikis in Research on Place and Space",
+      "updated": "Aug. 28, 2006",
+      "cluster": "synoptic"
+    },
+    "readfirst": {
+      "slug": "readfirst",
+      "label": "What Should I Read First?",
+      "heading": "What Should I Read First?",
+      "updated": "Aug. 15 2005",
+      "cluster": "about"
+    },
+    "websites": {
+      "slug": "websites",
+      "label": "General Websites & Resources on Place",
+      "heading": "All Websites Listed in Research on Place and Space",
+      "updated": "April 25 2006",
+      "cluster": "about"
+    },
+    "acknowledgements": {
+      "slug": "acknowledgements",
+      "label": "Acknowledgements",
+      "heading": "Acknowledgments",
+      "updated": "Aug. 15, 2005",
+      "cluster": "about"
+    },
+    "professors": {
+      "slug": "professors",
+      "label": "Contribute Entries & Annotations",
+      "heading": "Contribute Entries & Annotations",
+      "updated": "Aug. 15 2005",
+      "cluster": "about"
+    },
+    "reviews": {
+      "slug": "reviews",
+      "label": "Site Reviews",
+      "heading": "Reviews and Testimonials",
+      "updated": "Sept. 4 2005",
+      "cluster": "about"
+    },
+    "myresearch": {
+      "slug": "myresearch",
+      "label": "Why I Did All This",
+      "heading": "Why I Did All This: My Research on Place",
+      "updated": null,
+      "cluster": "about"
+    },
+    "annotations": {
+      "slug": "annotations",
+      "label": "Annotations",
+      "heading": "Annotations",
+      "updated": "Aug. 15 2005",
+      "cluster": "about"
+    }
+  }
+}

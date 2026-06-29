@@ -1,0 +1,19 @@
+{
+  "name": "research-on-place-and-space",
+  "version": "2.0.0",
+  "description": "Research on Place & Space — a cross-disciplinary bibliography portal by Bruce B. Janz, rebuilt as a modern, accessible static site.",
+  "type": "module",
+  "scripts": {
+    "extract": "node scripts/extract.mjs",
+    "linkcheck": "node scripts/linkcheck.mjs",
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^4.16.18",
+    "cheerio": "^1.0.0",
+    "pagefind": "^1.1.1",
+    "playwright": "^1.61.1"
+  }
+}
