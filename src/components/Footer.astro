@@ -1,0 +1,18 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Research on Place &amp; Space</strong> &mdash; compiled by
+      <a href="https://web.archive.org/web/2006/http://pegasus.cc.ucf.edu/~janzb/">Bruce B. Janz</a>,
+      Professor of Humanities, Department of Philosophy, University of Central Florida.</p>
+    <p>Originally launched May 2002; last substantively revised May 2006. This is a
+      modern, accessible rebuild that preserves the original content and intent.
+      The unmodified original pages are kept in the project's <code>legacy/</code> folder.</p>
+    <p>This site is intended for the free use of researchers and students. If reproduced
+      in whole or part, please credit the author.</p>
+    <p><a href={`${base}/`}>Home</a> · <a href={`${base}/readfirst/`}>What should I read first?</a>
+      · <a href={`${base}/myresearch/`}>Why this exists</a>
+      · <a href={`${base}/acknowledgements/`}>Acknowledgements</a></p>
+  </div>
+</footer>

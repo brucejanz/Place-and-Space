@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/pages.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const accents = {
+  disciplines: 'var(--c-disciplines)',
+  themes: 'var(--c-themes)',
+  synoptic: 'var(--c-synoptic)',
+  about: 'var(--c-about)',
+};
+---
+<Base title={null}>
+  <div class="container">
+    <section class="intro">
+      <h1>Research on Place &amp; Space</h1>
+      <p class="lede">
+        These pages pull together work on the concept of <strong>place</strong> from a
+        wide range of disciplines. The purpose is to cross-pollinate the notion of place
+        across fields &mdash; philosophy has much to learn from how geography, architecture,
+        anthropology and others conceive of place, even as those fields have drawn on
+        philosophy to reflect on it. There is no attempt at a single definition here,
+        except perhaps by extension.
+      </p>
+      <p class="lede">
+        Resources are organised by their disciplinary home, by related terms and themes,
+        and into synoptic “all of one kind” lists. Many entries fit several categories, so
+        browsing is encouraged &mdash; or use search to jump straight to a writer or work.
+      </p>
+      <blockquote class="intro__epigraph">
+        If two different authors use the words ‘red’, ‘hard’, or ‘disappointed’, no one
+        doubts that they mean approximately the same thing. But in the case of words such
+        as ‘place’ or ‘space’, whose relationship with psychological experience is less
+        direct, there exists a far-reaching uncertainty of interpretation.
+        <cite>— Albert Einstein, foreword to Max Jammer, <i>Concepts of Space</i></cite>
+      </blockquote>
+
+      <div class="search-wrap">
+        <label for="search-input"><strong>Search the site</strong></label>
+        <div id="search"></div>
+      </div>
+    </section>
+
+    {data.clusters.map((cluster) => (
+      <section class="cluster" aria-labelledby={`c-${cluster.id}`}>
+        <div class="cluster__head">
+          <span class="cluster__dot" style={`background:${accents[cluster.id]}`} aria-hidden="true"></span>
+          <h2 id={`c-${cluster.id}`}>{cluster.title}</h2>
+        </div>
+        <p class="cluster__blurb">{cluster.blurb}</p>
+        <ul class="card-grid">
+          {cluster.pages.map((slug) => (
+            <li>
+              <a class="card" href={`${base}/${slug}/`} style={`--accent:${accents[cluster.id]}`}>
+                <span class="card__label">{data.pages[slug].label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <link href={`${base}/pagefind/pagefind-ui.css`} rel="stylesheet" />
+  <script src={`${base}/pagefind/pagefind-ui.js`} is:inline></script>
+  <script is:inline define:vars={{ base }}>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+      }
+    });
+  </script>
+</Base>
