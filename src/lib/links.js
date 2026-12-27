@@ -58,6 +58,8 @@ export function rewriteHref(href, { base, slugs }) {
     return `${base}/${hash}`;
   }
   if (slugs.has(slug)) return `${base}/${slug}/${hash}`;
+  // The original server ignored case (e.g. OTBconf.htm).
+  if (slugs.has(slug.toLowerCase())) return `${base}/${slug.toLowerCase()}/${hash}`;
 
   // Unknown internal target: these are pages that lived on the original server
   // but were never part of this repository — chiefly the individual abstract /

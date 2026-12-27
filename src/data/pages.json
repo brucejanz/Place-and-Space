@@ -469,6 +469,38 @@
       "heading": "Annotations",
       "updated": "Aug. 15 2005",
       "cluster": "about"
+    },
+    "otbconf": {
+      "slug": "otbconf",
+      "label": "Doing, Thinking, Feeling Home: The Mental Geography of Residential Environments",
+      "heading": "Doing, Thinking, Feeling Home: The Mental Geography of Residential Environments",
+      "updated": null,
+      "cluster": "synoptic",
+      "hosted": true
+    },
+    "cosmoplace": {
+      "slug": "cosmoplace",
+      "label": "Cosmopolitanism and Place: The Designs of Resistance",
+      "heading": "Cosmopolitanism and Place: The Designs of Resistance",
+      "updated": null,
+      "cluster": "synoptic",
+      "hosted": true
+    },
+    "embodenvcfp": {
+      "slug": "embodenvcfp",
+      "label": "Embodiment and Environment",
+      "heading": "Embodiment and Environment",
+      "updated": null,
+      "cluster": "synoptic",
+      "hosted": true
+    },
+    "symbolicmeanings": {
+      "slug": "symbolicmeanings",
+      "label": "Symbolic Meanings of Spaces/Places",
+      "heading": "Symbolic Meanings of Spaces/Places",
+      "updated": null,
+      "cluster": "synoptic",
+      "hosted": true
     }
   }
 }

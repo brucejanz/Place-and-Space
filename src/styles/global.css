@@ -195,3 +195,10 @@ img { max-width: 100%; height: auto; }
 /* Search */
 .search-wrap { margin: 1.5rem 0; }
 #search { --pagefind-ui-primary: var(--blue); --pagefind-ui-font: var(--font-sans); }
+
+/* Archive notes (front page and dated pages) */
+.archive-note {
+  max-width: 65ch; margin: 1rem 0 1.5rem; padding: .8rem 1.1rem;
+  background: var(--paper-2); border-left: 4px solid var(--maroon);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}

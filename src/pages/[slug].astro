@@ -30,6 +30,15 @@ while ((m = anchorRe.exec(rawHtml)) !== null) {
   if (id && !/^general$/i.test(id)) anchors.push({ id, label });
 }
 
+// Editorial notes that date a page without touching its original wording.
+const NOTES = {
+  professors: 'This invitation dates from when the site was active. The site is now an archive and no longer takes new entries or annotations. The original text is kept below as it was.',
+  myresearch: 'This essay dates from the early years of the site. The book it describes as in progress was published as <i>Philosophy in an African Place</i> (Lexington Books, 2009). The original text is kept below as it was.',
+};
+const note = page.hosted
+  ? 'This is a past call for papers from 2005, kept as part of the archive. Its dates, deadlines and contact details are no longer current.'
+  : NOTES[slug];
+
 const cluster = data.clusters.find((c) => c.id === page.cluster);
 ---
 <Base title={page.heading} description={`Place & space resources: ${page.heading}.`}>
@@ -57,6 +66,8 @@ const cluster = data.clusters.find((c) => c.id === page.cluster);
     <article class="content">
       <h1>{page.heading}</h1>
       {page.updated && <p class="updated">Last updated on the original site: {page.updated}</p>}
+
+      {note && <p class="archive-note"><strong>Archive note.</strong> <Fragment set:html={note} /></p>}
 
       {anchors.length > 3 && (
         <nav class="jump-nav" aria-label="Jump to a writer or section on this page">

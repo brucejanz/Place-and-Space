@@ -6,7 +6,7 @@ originally compiled by **Bruce B. Janz**, Professor of Humanities in the
 Department of Philosophy at the University of Central Florida.
 
 The original site was hand-built in Visual Page 2.0 (HTML 3.2, table layout,
-`<font>` tags, Windows-1252) and last substantively revised in May 2006. This
+`<font>` tags, Windows-1252). Most pages were last updated 2005–2007. This
 rebuild preserves the original scholarly content and intent while replacing the
 presentation with a semantic, mobile-friendly, WCAG&nbsp;2.1&nbsp;AA-minded
 static site built with [Astro](https://astro.build).

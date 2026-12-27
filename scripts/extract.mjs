@@ -130,6 +130,15 @@ const NAV_LABELS = {
   annotations: 'Annotations',
 };
 
+// Calls for papers hosted on the original site itself. They are linked from the
+// Conferences page rather than the navigation, so they get a page but no menu entry.
+const HOSTED = [
+  { slug: 'otbconf', file: 'Otbconf.htm', heading: 'Doing, Thinking, Feeling Home: The Mental Geography of Residential Environments' },
+  { slug: 'cosmoplace', file: 'cosmoplace.htm', heading: 'Cosmopolitanism and Place: The Designs of Resistance' },
+  { slug: 'embodenvcfp', file: 'embodenvcfp.htm', heading: 'Embodiment and Environment' },
+  { slug: 'symbolicmeanings', file: 'symbolicmeanings.htm', heading: 'Symbolic Meanings of Spaces/Places' },
+];
+
 // Slugs that exist on the original home grid but have no content yet.
 const OMIT = new Set(['music']);
 
@@ -170,7 +179,7 @@ function isChromeTitle(t) {
     x.includes('page location') || x.includes('search the');
 }
 
-function cleanPage(slug, html) {
+function cleanPage(slug, html, { keepHeading = false } = {}) {
   const doc = cheerio.load(html, { decodeEntities: false });
 
   const $ = doc;
@@ -243,7 +252,7 @@ function cleanPage(slug, html) {
   //    "Websites" section) are treated as real content, not a title.
   let heading = '';
   const firstHeading = $('h2, h3, h4').first();
-  if (firstHeading.length && firstHeading.text().replace(/\s+/g, ' ').trim().length >= 12) {
+  if (!keepHeading && firstHeading.length && firstHeading.text().replace(/\s+/g, ' ').trim().length >= 12) {
     heading = firstHeading.text();
     firstHeading.remove();
   }
@@ -363,6 +372,15 @@ for (const cluster of CLUSTERS) {
     console.log(`  ${slug.padEnd(18)} ${String(html.length).padStart(7)} bytes  "${(heading || label).slice(0, 40)}"`);
   }
   manifest.clusters.push(clusterOut);
+}
+
+for (const { slug, file, heading } of HOSTED) {
+  // These pages use <h1> freely; demote it so the layout keeps the only <h1>.
+  const raw = readLegacy(file).replace(/<(\/?)h1\b/gi, '<$1h2');
+  const { html } = cleanPage(slug, raw, { keepHeading: true });
+  fs.writeFileSync(path.join(OUT_CONTENT, `${slug}.html`), html + '\n', 'utf8');
+  manifest.pages[slug] = { slug, label: heading, heading, updated: null, cluster: 'synoptic', hosted: true };
+  count++;
 }
 
 fs.writeFileSync(path.join(OUT_DATA, 'pages.json'), JSON.stringify(manifest, null, 2), 'utf8');
