@@ -34,6 +34,14 @@ static site built with [Astro](https://astro.build).
   [`dead-links-report.md`](./dead-links-report.md).
 - The empty `music.htm` page is omitted from navigation.
 
+## December 2026 link check
+
+Every outside link was tested in December 2026. `src/data/links.json` records the
+result for each one that needed a change: its new address (`now`), a saved Internet
+Archive copy (`copy`), neither (`gone`), or a link left alone because the site blocked
+the checker (`check`, with a saved copy to offer beside it). `src/lib/links.js` applies
+it at build time, and it takes priority over the older `dead-hosts.json`.
+
 ## Project structure
 
 ```

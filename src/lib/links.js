@@ -9,6 +9,13 @@
 // extension-less broken links), and leave genuine external links alone.
 
 import deadHosts from '../data/dead-hosts.json';
+// What the December 2026 link check found for each outside link:
+//   now   = the page's new address
+//   copy  = the page is gone; this is a copy saved by the Internet Archive
+//   gone  = the page is gone and no copy exists
+//   check = the site blocked the checker or came up blank; link kept, copy offered beside it
+// Links not listed were working and are left alone.
+import linkResults from '../data/links.json';
 
 const ASSET_RE = /\.(gif|jpe?g|png|pdf|ico)$/i;
 
@@ -78,11 +85,42 @@ export function rewriteSrc(src, { base }) {
   return `${base}/legacy-assets/${clean.split('/').pop()}`;
 }
 
+const unescapeAttr = (s) => s.replace(/&#38;|&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+// Applies the link check to the outside links in an HTML fragment.
+function applyLinkResults(html) {
+  return html.replace(/<a\b([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g, (whole, before, h, after, inner) => {
+    let href = unescapeAttr(h);
+    if (!isHttp(href)) return whole;
+    if (href.startsWith(WAYBACK)) href = href.slice(WAYBACK.length);
+    const [page, spot] = linkResults[href] ? [href] : href.split('#');
+    const at = spot ? '#' + spot : '';
+    const found = linkResults[page];
+    if (!found) return whole;
+    const icon = /<img/i.test(inner);
+    const link = (to, extra = '') => `<a${before}href="${escapeAttr(to + at)}"${after}${extra}>${inner}</a>`;
+    if (found.now) return link(found.now);
+    if (found.copy) {
+      const title = `Copy saved by the Internet Archive in ${found.copy.slice(28, 32)}. Original address: ${page}`;
+      return link(found.copy, ` title="${escapeAttr(title)}"${icon ? '' : ' class="saved"'}`);
+    }
+    if (found.gone) {
+      if (icon) return '<span class="gone">(abstract no longer available)</span>';
+      const id = /\sid="([^"]*)"/.exec(before + after);
+      return `<span${id ? ` id="${id[1]}"` : ''}>${inner}</span> <span class="gone">(no longer available)</span>${/\s$/.test(inner) ? ' ' : ''}`;
+    }
+    const label = inner.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim() || 'abstract';
+    return `${link(page)}<a class="arch" href="${escapeAttr(found.check + at)}" title="Copy saved by the Internet Archive" aria-label="Archived copy of ${label}"></a>`;
+  });
+}
+
 // Apply both rewrites across an HTML fragment string. Lightweight regex pass is
 // sufficient here because the extracted markup is clean and well-formed.
 export function rewriteHtml(html, { base, slugs }) {
-  return html
+  const rewritten = html
     .replace(/href="([^"]*)"/g, (_, h) => `href="${rewriteHref(h, { base, slugs })}"`)
     .replace(/href='([^']*)'/g, (_, h) => `href="${rewriteHref(h, { base, slugs })}"`)
     .replace(/src="([^"]*)"/g, (_, s) => `src="${rewriteSrc(s, { base })}"`);
+  return applyLinkResults(rewritten);
 }
