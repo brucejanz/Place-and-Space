@@ -45,6 +45,7 @@
     --focus: #ff8a6b;
     --blue: #4a93c8;
     --maroon: #d98aa3;
+    --navy: #a9c8ee;
   }
 }
 
@@ -195,6 +196,12 @@ img { max-width: 100%; height: auto; }
 /* Search */
 .search-wrap { margin: 1.5rem 0; }
 #search { --pagefind-ui-primary: var(--blue); --pagefind-ui-font: var(--font-sans); }
+@media (prefers-color-scheme: dark) {
+  #search {
+    --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--card); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--line);
+  }
+}
 
 /* Archive notes (front page and dated pages) */
 .archive-note {
